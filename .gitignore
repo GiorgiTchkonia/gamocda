@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+student_1_bmi/
+student_2_doctors/
+student_3_pharmacy/
