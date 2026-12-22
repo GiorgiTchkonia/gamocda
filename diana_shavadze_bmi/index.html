@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ციფრული კლინიკა — სტუდენტი 1: BMI და რისკების კალკულატორი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>ციფრული კლინიკა — BMI კალკულატორი</h1>
+          <p>სცენარი 2 · პაციენტის სხეულის მასის ინდექსი და ჯანმრთელობის რისკების შეფასება</p>
+        </div>
+      </div>
+      <div class="role-badge">სტუდენტი 1 · if/else &amp; for</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="ძირითადი მაჩვენებლები">
+      <article class="kpi-card">
+        <div class="kpi-label">სხეულის მასის ინდექსი (BMI)</div>
+        <div class="kpi-value" id="kpi-bmi">—</div>
+        <div class="kpi-sub">ფორმულა: წონა / (სიმაღლე მ)²</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">ჯანმრთელობის სტატუსი</div>
+        <div class="kpi-value" id="kpi-status">—</div>
+        <div class="kpi-sub" id="kpi-risk">რისკის დონე: —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">მიმდინარე წონა</div>
+        <div class="kpi-value" id="kpi-weight">—</div>
+        <div class="kpi-sub" id="kpi-patient">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">4-კვირიანი ცვლილება</div>
+        <div class="kpi-value" id="kpi-delta">—</div>
+        <div class="kpi-sub" id="kpi-trend-label">დინამიკა: —</div>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="card">
+        <h2 class="card-title">პაციენტის მონაცემები</h2>
+        <p class="card-subtitle">შეცვალეთ პარამეტრები და დააჭირეთ გამოთვლას</p>
+
+        <form id="bmi-form" class="form-grid" novalidate>
+          <div>
+            <label for="patient-name">პაციენტის სახელი და გვარი</label>
+            <input id="patient-name" type="text" value="გიორგი ბერიძე" required />
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="patient-age">ასაკი (წელი)</label>
+              <input id="patient-age" type="number" min="1" max="120" value="34" required />
+            </div>
+            <div>
+              <label for="patient-height">სიმაღლე (სმ)</label>
+              <input id="patient-height" type="number" min="50" max="250" step="0.5" value="178" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="patient-weight">მიმდინარე წონა (კგ)</label>
+            <input id="patient-weight" type="number" min="10" max="350" step="0.1" value="84.5" required />
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="week-1">კვირა 1 (კგ)</label>
+              <input id="week-1" type="number" min="10" max="350" step="0.1" value="86.2" required />
+            </div>
+            <div>
+              <label for="week-2">კვირა 2 (კგ)</label>
+              <input id="week-2" type="number" min="10" max="350" step="0.1" value="85.6" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="week-3">კვირა 3 (კგ)</label>
+              <input id="week-3" type="number" min="10" max="350" step="0.1" value="85.9" required />
+            </div>
+            <div>
+              <label for="week-4">კვირა 4 (კგ)</label>
+              <input id="week-4" type="number" min="10" max="350" step="0.1" value="84.5" required />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn" type="submit">BMI-ის გამოთვლა</button>
+            <button class="btn btn-secondary" type="button" id="reset-btn">საწყისი</button>
+          </div>
+
+          <div id="form-error" class="error-box" role="alert"></div>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">შეფასება და 4 კვირის ისტორია</h2>
+        <p class="card-subtitle">შედეგი ითვლება if/else და for ციკლის მეშვეობით</p>
+
+        <div class="bmi-scale-wrapper">
+          <div class="bmi-scale" aria-label="BMI შკალა">
+            <div class="seg-under" title="წონის დეფიციტი (< 18.5)"></div>
+            <div class="seg-normal" title="ნორმა (18.5 – 24.9)"></div>
+            <div class="seg-over" title="ჭარბი წონა (25.0 – 29.9)"></div>
+            <div class="seg-risk" title="რისკი / სიმსუქნე (≥ 30.0)"></div>
+            <div class="bmi-marker" id="bmi-marker" style="left: 50%;"></div>
+          </div>
+          <div class="bmi-scale-labels">
+            <span>&lt;18.5 დეფიციტი</span>
+            <span>18.5–24.9 ნორმა</span>
+            <span>25–29.9 ჭარბი</span>
+            <span>≥30 რისკი</span>
+          </div>
+        </div>
+
+        <div class="recommendation-box" id="recommendation-box">—</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>კვირა</th>
+                <th>პერიოდი</th>
+                <th>წონა (კგ)</th>
+                <th>BMI</th>
+                <th>ცვლილება</th>
+                <th>შედეგი</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="trend-bars" id="trend-bars" aria-label="წონის დიაგრამა"></div>
+      </article>
+    </section>
+
+    <section class="console-panel" aria-label="კონსოლის ჟურნალი">
+      <div class="console-header">
+        <span>კონსოლის შედეგი (console.log)</span>
+        <span class="console-hint">იგივე შედეგი იბეჭდება ბრაუზერის DevTools კონსოლშიც (F12)</span>
+      </div>
+      <pre class="console-body" id="console-output"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ციფრული კლინიკა · სტუდენტი 1 · TypeScript → dist/index.js
+  </footer>
+
+  <script src="./dist/index.js" defer></script>
+</body>
+</html>
