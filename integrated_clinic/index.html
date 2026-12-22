@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ციფრული კლინიკა — გაერთიანებული მართვის პანელი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>ციფრული კლინიკა — მართვის პანელი</h1>
+          <p>სცენარი 2 · გაერთიანებული პროექტი (სტუდენტი 1 · სტუდენტი 2 · სტუდენტი 3)</p>
+        </div>
+      </div>
+      <div class="role-badge">3 დამოუკიდებელი მოდული · TypeScript</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="საერთო მაჩვენებლები">
+      <article class="kpi-card">
+        <div class="kpi-label">მოდული 1: პაციენტის BMI</div>
+        <div class="kpi-value" id="overview-bmi">—</div>
+        <div class="kpi-sub" id="overview-bmi-status">სტატუსი: —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">მოდული 2: კონსულტაციის ფასი</div>
+        <div class="kpi-value" id="overview-visit-price">—</div>
+        <div class="kpi-sub" id="overview-doctor">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">მოდული 3: რეცეპტის ღირებულება</div>
+        <div class="kpi-value" id="overview-rx-total">—</div>
+        <div class="kpi-sub" id="overview-rx-stock">ხელმისაწვდომია: —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">კლინიკური შეფასება</div>
+        <div class="kpi-value" id="overview-patient-name">—</div>
+        <div class="kpi-sub">სამივე მოდული აქტიურია</div>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="მოდულების ნავიგაცია">
+      <button class="tab-btn active" type="button" data-tab="bmi" role="tab" aria-selected="true">
+        1. BMI და რისკების კალკულატორი
+      </button>
+      <button class="tab-btn" type="button" data-tab="doctors" role="tab" aria-selected="false">
+        2. ექიმები და ვიზიტის ფასი
+      </button>
+      <button class="tab-btn" type="button" data-tab="pharmacy" role="tab" aria-selected="false">
+        3. რეცეპტები და აფთიაქი
+      </button>
+    </nav>
+
+    <!-- მოდული 1: BMI -->
+    <section class="tab-panel active" id="panel-bmi" role="tabpanel">
+      <div class="main-grid">
+        <article class="card">
+          <h2 class="card-title">პაციენტის BMI მონაცემები</h2>
+          <p class="card-subtitle">if/else სტატუსი და for ციკლი 4-კვირიან ისტორიაზე</p>
+
+          <form id="bmi-form" class="form-grid" novalidate>
+            <div>
+              <label for="bmi-patient-name">პაციენტის სახელი და გვარი</label>
+              <input id="bmi-patient-name" type="text" value="გიორგი ბერიძე" required />
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="bmi-height">სიმაღლე (სმ)</label>
+                <input id="bmi-height" type="number" min="50" max="250" step="0.5" value="178" required />
+              </div>
+              <div>
+                <label for="bmi-weight">მიმდინარე წონა (კგ)</label>
+                <input id="bmi-weight" type="number" min="10" max="350" step="0.1" value="84.5" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="bmi-w1">კვირა 1 (კგ)</label>
+                <input id="bmi-w1" type="number" min="10" max="350" step="0.1" value="86.2" required />
+              </div>
+              <div>
+                <label for="bmi-w2">კვირა 2 (კგ)</label>
+                <input id="bmi-w2" type="number" min="10" max="350" step="0.1" value="85.6" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="bmi-w3">კვირა 3 (კგ)</label>
+                <input id="bmi-w3" type="number" min="10" max="350" step="0.1" value="85.9" required />
+              </div>
+              <div>
+                <label for="bmi-w4">კვირა 4 (კგ)</label>
+                <input id="bmi-w4" type="number" min="10" max="350" step="0.1" value="84.5" required />
+              </div>
+            </div>
+
+            <button class="btn" type="submit">BMI-ის გამოთვლა</button>
+            <div id="bmi-alert" class="alert-box" role="alert"></div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">BMI შედეგი და 4 კვირის დინამიკა</h2>
+          <p class="card-subtitle">მოდული 1 — სტუდენტი 1</p>
+
+          <div class="info-banner" id="bmi-recommendation">—</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>კვირა</th>
+                  <th>პერიოდი</th>
+                  <th>წონა (კგ)</th>
+                  <th>BMI</th>
+                  <th>ცვლილება</th>
+                  <th>შედეგი</th>
+                </tr>
+              </thead>
+              <tbody id="bmi-history-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- მოდული 2: ექიმები -->
+    <section class="tab-panel" id="panel-doctors" role="tabpanel">
+      <div class="main-grid">
+        <article class="card">
+          <h2 class="card-title">ექიმთან ჩაწერა</h2>
+          <p class="card-subtitle">switch-case ტარიფები და while ციკლი საათებზე</p>
+
+          <form id="doctors-form" class="form-grid" novalidate>
+            <div>
+              <label for="doc-patient-name">პაციენტის სახელი და გვარი</label>
+              <input id="doc-patient-name" type="text" value="გიორგი ბერიძე" required />
+            </div>
+
+            <div>
+              <label for="doc-specialty">ექიმის სპეციალობა</label>
+              <select id="doc-specialty">
+                <option value="თერაპევტი">თერაპევტი (50 ლარი)</option>
+                <option value="პედიატრი">პედიატრი (60 ლარი)</option>
+                <option value="კარდიოლოგი">კარდიოლოგი (85 ლარი)</option>
+                <option value="ნევროლოგი">ნევროლოგი (90 ლარი)</option>
+                <option value="ქირურგი">ქირურგი (100 ლარი)</option>
+              </select>
+            </div>
+
+            <div class="checkbox-row">
+              <input id="doc-first-visit" type="checkbox" />
+              <label for="doc-first-visit">პირველადი ვიზიტის 10% ფასდაკლება</label>
+            </div>
+
+            <div>
+              <label for="doc-slot">თავისუფალი დრო</label>
+              <select id="doc-slot"></select>
+            </div>
+
+            <button class="btn" type="submit">ვიზიტის დაჯავშნა</button>
+            <div id="doc-alert" class="alert-box" role="status"></div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">თავისუფალი საათები და ტარიფები</h2>
+          <p class="card-subtitle">მოდული 2 — სტუდენტი 2</p>
+
+          <div class="info-banner" id="doc-info-banner">—</div>
+          <div class="slots-grid" id="doc-slots-grid"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>სპეციალობა</th>
+                  <th>ექიმი</th>
+                  <th>კაბინეტი</th>
+                  <th>ფასი</th>
+                  <th>თავისუფალი</th>
+                </tr>
+              </thead>
+              <tbody id="doc-tariff-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- მოდული 3: აფთიაქი -->
+    <section class="tab-panel" id="panel-pharmacy" role="tabpanel">
+      <div class="main-grid">
+        <article class="card">
+          <h2 class="card-title">დაზღვევა და რეცეპტი</h2>
+          <p class="card-subtitle">ლოგიკური ოპერატორები (&amp;&amp;, ||, !) და forEach დოზირება</p>
+
+          <form id="rx-form" class="form-grid" novalidate>
+            <div>
+              <label for="rx-patient-name">პაციენტის სახელი და გვარი</label>
+              <input id="rx-patient-name" type="text" value="გიორგი ბერიძე" required />
+            </div>
+
+            <div class="checkbox-row">
+              <input id="rx-insurance" type="checkbox" checked />
+              <label for="rx-insurance">პაციენტს აქვს მოქმედი დაზღვევა</label>
+            </div>
+
+            <div class="checkbox-row">
+              <input id="rx-valid" type="checkbox" checked />
+              <label for="rx-valid">ელექტრონული რეცეპტი ვალიდურია</label>
+            </div>
+
+            <div class="checkbox-row">
+              <input id="rx-beneficiary" type="checkbox" />
+              <label for="rx-beneficiary">სოციალური / ქრონიკული ბენეფიციარი</label>
+            </div>
+
+            <div>
+              <label for="rx-tier">სადაზღვევო პაკეტი</label>
+              <select id="rx-tier">
+                <option value="საბაზისო">საბაზისო (25% ფასდაკლება)</option>
+                <option value="სტანდარტული" selected>სტანდარტული (40% ფასდაკლება)</option>
+                <option value="პრემიუმ">პრემიუმ (60% ფასდაკლება)</option>
+              </select>
+            </div>
+
+            <button class="btn" type="submit">რეცეპტის განახლება</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">მედიკამენტების მარაგი და დოზირება</h2>
+          <p class="card-subtitle">მოდული 3 — სტუდენტი 3</p>
+
+          <div class="info-banner" id="rx-banner">—</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>მედიკამენტი</th>
+                  <th>მარაგი</th>
+                  <th>სტატუსი</th>
+                  <th>საბაზისო</th>
+                  <th>ფასდაკლებით</th>
+                </tr>
+              </thead>
+              <tbody id="rx-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="dosage-list" id="rx-dosage-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="console-panel" aria-label="კონსოლის ჟურნალი">
+      <div class="console-header">
+        <span>გაერთიანებული კონსოლის ჟურნალი (console.log)</span>
+        <button class="btn btn-outline" type="button" id="clear-console-btn">გასუფთავება</button>
+      </div>
+      <pre class="console-body" id="console-output"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ციფრული კლინიკა · გაერთიანებული პროექტი · src/bmi.ts + src/doctors.ts + src/pharmacy.ts + src/main.ts → dist/
+  </footer>
+
+  <script src="./dist/bmi.js" defer></script>
+  <script src="./dist/doctors.js" defer></script>
+  <script src="./dist/pharmacy.js" defer></script>
+  <script src="./dist/main.js" defer></script>
+</body>
+</html>
