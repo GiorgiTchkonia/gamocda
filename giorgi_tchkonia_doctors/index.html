@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ციფრული კლინიკა — სტუდენტი 2: ექიმების კატეგორიზაცია და ვიზიტის ფასი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>ციფრული კლინიკა — ექიმთან ჩაწერა</h1>
+          <p>სცენარი 2 · ექიმების კატეგორიზაცია, კონსულტაციის ფასი და თავისუფალი საათები</p>
+        </div>
+      </div>
+      <div class="role-badge">სტუდენტი 2 · switch-case &amp; while</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="ძირითადი მაჩვენებლები">
+      <article class="kpi-card">
+        <div class="kpi-label">არჩეული სპეციალობა</div>
+        <div class="kpi-value" id="kpi-specialty">—</div>
+        <div class="kpi-sub" id="kpi-doctor">ექიმი: —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">საბაზისო კონსულტაცია</div>
+        <div class="kpi-value" id="kpi-base-price">—</div>
+        <div class="kpi-sub">განსაზღვრულია switch-case-ით</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">საბოლოო ვიზიტის ფასი</div>
+        <div class="kpi-value" id="kpi-final-price">—</div>
+        <div class="kpi-sub" id="kpi-discount-note">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">თავისუფალი საათები</div>
+        <div class="kpi-value" id="kpi-available-count">—</div>
+        <div class="kpi-sub">შემოწმებულია while ციკლით</div>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="card">
+        <h2 class="card-title">ვიზიტის პარამეტრები</h2>
+        <p class="card-subtitle">აირჩიეთ სპეციალობა და ხელმისაწვდომი დრო</p>
+
+        <form id="booking-form" class="form-grid" novalidate>
+          <div>
+            <label for="patient-name">პაციენტის სახელი და გვარი</label>
+            <input id="patient-name" type="text" value="ნინო კაპანაძე" required />
+          </div>
+
+          <div>
+            <label for="specialty-select">ექიმის სპეციალობა</label>
+            <select id="specialty-select">
+              <option value="თერაპევტი">თერაპევტი (50 ლარი)</option>
+              <option value="პედიატრი">პედიატრი (60 ლარი)</option>
+              <option value="კარდიოლოგი">კარდიოლოგი (85 ლარი)</option>
+              <option value="ნევროლოგი">ნევროლოგი (90 ლარი)</option>
+              <option value="ქირურგი">ქირურგი (100 ლარი)</option>
+            </select>
+          </div>
+
+          <div class="checkbox-row">
+            <input id="first-visit-discount" type="checkbox" />
+            <label for="first-visit-discount">პირველადი ვიზიტის 10% ფასდაკლება</label>
+          </div>
+
+          <div>
+            <label for="slot-select">თავისუფალი დრო (დასაჯავშნად)</label>
+            <select id="slot-select"></select>
+          </div>
+
+          <button class="btn" type="submit">ვიზიტის დაჯავშნა</button>
+          <div id="booking-alert" class="booking-alert" role="status"></div>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">დღის განრიგი და ტარიფების ცხრილი</h2>
+        <p class="card-subtitle">მწვანე სლოტები ნაპოვნია while ციკლით — დააჭირეთ ასარჩევად</p>
+
+        <div class="price-box" id="doctor-info-box">—</div>
+
+        <div class="slots-grid" id="slots-grid" aria-label="დღის საათები"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>სპეციალობა</th>
+                <th>ექიმი</th>
+                <th>კაბინეტი</th>
+                <th>საბაზისო ფასი</th>
+                <th>თავისუფალი სლოტი</th>
+              </tr>
+            </thead>
+            <tbody id="tariff-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="console-panel" aria-label="კონსოლის ჟურნალი">
+      <div class="console-header">
+        <span>კონსოლის შედეგი (console.log)</span>
+        <span class="console-hint">იგივე შედეგი იბეჭდება ბრაუზერის DevTools კონსოლშიც (F12)</span>
+      </div>
+      <pre class="console-body" id="console-output"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ციფრული კლინიკა · სტუდენტი 2 · TypeScript → dist/index.js
+  </footer>
+
+  <script src="./dist/index.js" defer></script>
+</body>
+</html>
