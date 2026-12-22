@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ციფრული კლინიკა — სტუდენტი 3: რეცეპტები და მედიკამენტების მარაგი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>ციფრული კლინიკა — აფთიაქი და რეცეპტები</h1>
+          <p>სცენარი 2 · რეცეპტით გაწერილი მედიკამენტების მარაგი, დაზღვევა და დოზირება</p>
+        </div>
+      </div>
+      <div class="role-badge">სტუდენტი 3 · && / || / ! &amp; forEach</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="ძირითადი მაჩვენებლები">
+      <article class="kpi-card">
+        <div class="kpi-label">დაზღვევის სტატუსი</div>
+        <div class="kpi-value" id="kpi-insurance">—</div>
+        <div class="kpi-sub" id="kpi-discount-eligibility">ფასდაკლება: —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">ხელმისაწვდომი წამლები</div>
+        <div class="kpi-value" id="kpi-stock">—</div>
+        <div class="kpi-sub">რეცეპტის მიხედვით აფთიაქში</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">საერთო ღირებულება</div>
+        <div class="kpi-value" id="kpi-raw-total">—</div>
+        <div class="kpi-sub">ფასდაკლებამდე</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">გადასახდელი თანხა</div>
+        <div class="kpi-value" id="kpi-final-total">—</div>
+        <div class="kpi-sub" id="kpi-saved-note">დაზოგილი: —</div>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="card">
+        <h2 class="card-title">პაციენტის და რეცეპტის მონაცემები</h2>
+        <p class="card-subtitle">შეამოწმეთ დაზღვევისა და ფასდაკლების პირობები</p>
+
+        <form id="pharmacy-form" class="form-grid" novalidate>
+          <div>
+            <label for="patient-name">პაციენტის სახელი და გვარი</label>
+            <input id="patient-name" type="text" value="მარიამ ლომთაძე" required />
+          </div>
+
+          <div class="checkbox-row">
+            <input id="has-insurance" type="checkbox" checked />
+            <label for="has-insurance">პაციენტს აქვს მოქმედი დაზღვევა</label>
+          </div>
+
+          <div class="checkbox-row">
+            <input id="has-valid-prescription" type="checkbox" checked />
+            <label for="has-valid-prescription">რეცეპტი ვალიდურია (ელექტრონული)</label>
+          </div>
+
+          <div class="checkbox-row">
+            <input id="is-pensioner-or-chronic" type="checkbox" />
+            <label for="is-pensioner-or-chronic">სოციალური / ქრონიკული პროგრამის ბენეფიციარი</label>
+          </div>
+
+          <div>
+            <label for="insurance-tier">სადაზღვევო პაკეტი</label>
+            <select id="insurance-tier">
+              <option value="საბაზისო">საბაზისო (25% ფასდაკლება)</option>
+              <option value="სტანდარტული" selected>სტანდარტული (40% ფასდაკლება)</option>
+              <option value="პრემიუმ">პრემიუმ (60% ფასდაკლება)</option>
+            </select>
+          </div>
+
+          <button class="btn" type="submit">რეცეპტის შემოწმება</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">რეცეპტში გაწერილი მედიკამენტები</h2>
+        <p class="card-subtitle">მარაგის შემოწმება და დოზირების გამოტანა forEach ციკლით</p>
+
+        <div class="status-banner" id="eligibility-banner">—</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მედიკამენტი</th>
+                <th>მარაგი</th>
+                <th>სტატუსი</th>
+                <th>საბაზისო ფასი</th>
+                <th>ფასდაკლებით</th>
+              </tr>
+            </thead>
+            <tbody id="meds-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="dosage-list" id="dosage-list" aria-label="მედიკამენტების დოზირება"></div>
+      </article>
+    </section>
+
+    <section class="console-panel" aria-label="კონსოლის ჟურნალი">
+      <div class="console-header">
+        <span>კონსოლის შედეგი (console.log)</span>
+        <span class="console-hint">იგივე შედეგი იბეჭდება ბრაუზერის DevTools კონსოლშიც (F12)</span>
+      </div>
+      <pre class="console-body" id="console-output"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ციფრული კლინიკა · სტუდენტი 3 · TypeScript → dist/index.js
+  </footer>
+
+  <script src="./dist/index.js" defer></script>
+</body>
+</html>
